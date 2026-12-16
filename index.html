@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Calendário da igreja 2027</title>
+<meta name="claude:search" content="Calendário anual de 2027 com a programação de uma igreja: cultos, missões, jovens, homens, mulheres e reuniões. A pessoa vê os doze meses com os dias coloridos por grupo, filtra por grupo, toca em um dia para achar o evento e copia a lista do mês. Visual de calendário de parede, com faixa amarela. Também: agenda, cronograma, programação anual.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f1e2);--mut:light-dark(#625c4c,#b9b19b);--line:light-dark(#e6e0cf,#3a3527);--sun:#ffcf33;
+--lar:#0b7a5b;--mis:#c2400a;--hom:#1d4ed8;--mul:#c01869;--jov:#7a2fd0;--lid:#55606e;--igr:#ffcf33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,p,ul{margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sun);color:#1d1a12;padding-block:28px 24px}
+header .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:900}
+#next{font-size:17px}#next b{display:block;font-size:22px;font-weight:900;line-height:1.2}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;overflow-x:auto;justify-content:space-between;scrollbar-width:none}
+nav a{flex:none;min-width:48px;padding:12px 8px;text-align:center;color:inherit;text-decoration:none;font-weight:700}
+nav a:hover{text-decoration:underline}
+#f{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 4px}
+#f button{min-height:44px;padding:6px 14px 6px 10px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+#f i{width:18px;height:18px;border-radius:5px;background:var(--c)}
+#f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header><div class="in"><h1>Calendário 2027</h1><p id="next"></p></div></header>
+<nav aria-label="Meses"><div class="in" id="nav"></div></nav>
+<div class="in" id="f" role="group" aria-label="Filtrar por grupo"></div>
+
+<style>
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:40px 36px;padding-block:24px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+h2{font-size:28px;font-weight:900;line-height:1.1}
+.top button{min-height:44px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:700;text-decoration:underline;padding:0 0 0 12px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px 0;text-align:center}
+.g small{font-size:13px;color:var(--mut);font-weight:700;padding-bottom:4px}
+.g span,.g button{height:44px;display:grid;place-items:center;border:0;padding:0;background:none;font-size:16px}
+.g button{margin-inline:2px;border-radius:10px;font-weight:900;background:var(--b);color:var(--t)}
+.g .r{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.g .l{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.g .now{box-shadow:inset 0 0 0 3px var(--ink);border-radius:10px}
+.m ul{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--line)}
+.m li{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);border-radius:6px;transition:background .3s}
+.m li>b{background:var(--b);color:var(--t);border-radius:8px;padding:5px 2px;text-align:center;font-weight:900;line-height:1.15;font-size:17px}
+.m li>b small{display:block;font-size:13px;font-weight:700}
+.m li p{font-weight:700;line-height:1.25}.m li p small{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+.m li.on{background:light-dark(#fff0b8,#4a3f14)}
+</style>
+<main class="in" id="cal"></main>
+
+<script>{
+const C={igr:'Igreja toda',lar:'Culto no lar',mis:'Missões',jov:'Jovens',hom:'Homens e embaixadores',mul:'Mulheres e mensageiras',lid:'Liderança e assembleia'};
+const M='Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro'.split(' ');
+const W=['dom','seg','ter','qua','qui','sex','sáb'];
+// [mês, dia inicial, dia final, grupo, nome, observação]
+const E=[
+[1,8,8,'hom','Encontro de homens'],[1,16,16,'igr','Jantar real'],
+[2,8,9,'igr','Bagunça no Pastor'],[2,14,14,'igr','EBD cafezão'],[2,21,21,'mis','Missões mundiais'],[2,23,23,'lar','Culto no lar'],
+[3,4,4,'lid','Reunião de liderança'],[3,7,7,'lid','Assembleia'],[3,9,9,'lar','Culto no lar'],[3,12,12,'hom','Vigília dos homens'],[3,13,13,'mul','Chá da amiga'],[3,20,20,'mis','Bazar de missões mundiais'],[3,28,28,'igr','Culto de Páscoa'],
+[4,3,3,'jov','Culto de jovens'],[4,8,8,'hom','Culto dos homens'],[4,18,18,'mis','Encerramento de missões mundiais'],[4,23,25,'jov','Acampamento dos jovens'],
+[5,1,1,'mul','Aniversário das mensageiras'],[5,14,14,'jov','Vigília dos jovens'],[5,16,16,'igr','Almoço da família'],[5,18,18,'lar','Culto no lar: Bira'],[5,22,22,'mul','Bazar das mensageiras'],
+[6,5,5,'lar','Culto no lar: Cleuza'],[6,12,12,'igr','Encontro de casais'],[6,13,13,'mis','Abertura de missões estaduais'],[6,19,19,'jov','Culto caipira dos jovens'],[6,24,24,'lid','Reunião de liderança'],[6,26,26,'igr','Aniversário M&M'],[6,27,27,'lid','Assembleia'],
+[7,3,3,'mul','Congresso das mensageiras'],[7,7,10,'igr','Convenção estadual'],[7,10,10,'jov','Masterchef dos jovens'],[7,16,16,'hom','Homens'],[7,20,20,'lar','Culto no lar: Ivanilda'],[7,23,23,'mul','Vigília das mulheres'],
+[8,7,7,'hom','Acampamento dos Embaixadores'],[8,8,8,'igr','Café do Dia dos Pais'],[8,14,14,'lar','Culto no lar: Regiane'],[8,22,22,'mis','Encerramento de missões estaduais'],[8,27,29,'igr','Congresso UNA'],
+[9,11,12,'igr','Aniversário da igreja'],[9,18,18,'igr','Conexão real'],[9,25,25,'igr','Aniversário do Recanto'],[9,25,25,'igr','Culto do pastor','À noite'],[9,26,26,'lid','Assembleia','De manhã'],[9,26,26,'mis','Abertura de missões nacionais'],
+[10,3,3,'igr','Aniversário do coral'],[10,8,8,'igr','Vigília do coral'],[10,19,19,'lar','Culto no lar','A confirmar'],[10,21,21,'hom','Encontro dos homens'],[10,28,28,'lid','Reunião de liderança'],[10,31,31,'lid','Assembleia'],
+[11,5,7,'mul','Acampamento das mensageiras'],[11,9,9,'lar','Culto no lar'],[11,20,20,'mis','Bazar missionário'],[11,28,28,'mis','Encerramento de missões nacionais'],
+[12,4,4,'jov','Confraternização dos jovens'],[12,8,8,'mul','Confraternização das mulheres'],[12,11,11,'mul','Confraternização das mensageiras'],[12,19,19,'igr','Cantata de Natal'],[12,22,22,'igr','Culto de Natal']
+].map(([m,a,b,c,n,o])=>({m,a,b,c,n:n.replace('&','&amp;'),o}));
+const $=s=>document.querySelector(s),wd=(m,d)=>W[new Date(2027,m-1,d).getDay()];
+const days=e=>e.a===e.b?''+e.a:e.b===e.a+1?e.a+' e '+e.b:e.a+' a '+e.b;
+const wds=e=>e.a===e.b?wd(e.m,e.a):wd(e.m,e.a)+(e.b===e.a+1?' e ':' a ')+wd(e.m,e.b);
+const tx=c=>c==='igr'?'#1d1a12':'#fff';
+const now=new Date(),T=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let g='';
+const up=E.find(e=>new Date(2027,e.m-1,e.b)>=T);
+$('#next').innerHTML=up?`Próximo evento<b>${up.n}</b>${wds(up)}, ${days(up)} de ${M[up.m-1].toLowerCase()}`:'';
+const fil=()=>$('#f').innerHTML=[['','Todos'],...Object.entries(C)].map(([k,n])=>`<button data-g="${k}" aria-pressed="${g===k}">${k?`<i style="--c:var(--${k})"></i>`:''}${n}</button>`).join('');
+function draw(){
+ const L=E.filter(e=>!g||e.c===g);
+ $('#cal').innerHTML=M.map((nm,i)=>{
+  const m=i+1,ev=L.filter(e=>e.m===m);if(!ev.length)return'';
+  const f=new Date(2027,i,1).getDay(),n=new Date(2027,m,0).getDate();let c=W.map(w=>`<small>${w}</small>`).join('')+'<span></span>'.repeat(f);
+  for(let d=1;d<=n;d++){
+   const h=ev.filter(e=>d>=e.a&&d<=e.b),t=+new Date(2027,i,d)===+T?' now':'',k=(f+d-1)%7;
+   if(!h.length){c+=`<span class="${t}">${d}</span>`;continue}
+   const cs=[...new Set(h.map(e=>e.c))],r=h.some(e=>d<e.b)&&k<6,l=h.some(e=>d>e.a)&&k>0;
+   const two=cs.length>1,bg=two?`linear-gradient(to bottom,var(--${cs[0]}) 72%,var(--${cs[1]}) 72%)`:`var(--${cs[0]})`;
+   c+=`<button class="${r?'r ':''}${l?'l':''}${t}" data-m="${m}" data-d="${d}" style="--b:${bg};--t:${tx(cs[0])}" aria-label="${d} de ${nm}: ${h.map(e=>e.n).join(', ')}">${d}</button>`}
+  return `<section class="m" id="${'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[i]}"><div class="top"><h2>${nm}</h2><button data-copy="${m}">Copiar lista</button></div><div class="g">${c}</div><ul>${ev.map(e=>`<li data-m="${m}" data-a="${e.a}" data-b="${e.b}"><b style="--b:var(--${e.c});--t:${tx(e.c)}">${days(e)}<small>${wds(e)}</small></b><p>${e.n}${e.o?`<small>${e.o}</small>`:''}</p></li>`).join('')}</ul></section>`}).join('');
+ const has=new Set(L.map(e=>e.m));
+ $('#nav').innerHTML=M.map((x,i)=>has.has(i+1)?`<a href="#${x.slice(0,3).toLowerCase()}">${x.slice(0,3)}</a>`:'').join('');
+}
+fil();draw();
+$('#f').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;fil();draw();$(`#f [data-g="${g}"]`).focus()};
+$('#cal').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.copy){
+  const m=+b.dataset.copy,t=`*${M[m-1]} 2027*\n`+E.filter(x=>x.m===m&&(!g||x.c===g)).map(x=>`${days(x)} (${wds(x)}): ${x.n.replace('&amp;','&')}${x.o?' ('+x.o.toLowerCase()+')':''}`).join('\n');
+  try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não foi possível copiar'}
+  setTimeout(()=>b.textContent='Copiar lista',2000);return}
+ document.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'));
+ const d=+b.dataset.d,hit=[...b.closest('.m').querySelectorAll('li')].filter(x=>d>=+x.dataset.a&&d<=+x.dataset.b);
+ hit.forEach(x=>x.classList.add('on'));hit[0]?.scrollIntoView({block:'nearest'});
+};
+}</script>
+</body></html>
