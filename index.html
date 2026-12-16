@@ -5,32 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1d1a12,#f6f1e2);--mut:light-dark(#625c4c,#b9b19b);--line:light-dark(#e6e0cf,#3a3527);--sun:#ffcf33;
+:root{color-scheme:light;--bg:#fff;--ink:#1d1a12;--mut:#625c4c;--line:#e6e0cf;--hit:#fff0b8;--sun:#ffcf33;
 --lar:#0b7a5b;--mis:#c2400a;--hom:#1d4ed8;--mul:#c01869;--jov:#7a2fd0;--lid:#55606e;--igr:#ffcf33}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17150f;--ink:#f6f1e2;--mut:#b9b19b;--line:#3a3527;--hit:#4a3f14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17150f;--ink:#f6f1e2;--mut:#b9b19b;--line:#3a3527;--hit:#4a3f14}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
+html{scroll-padding-top:68px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.in{max-width:1720px;margin:auto;padding-inline:max(16px,3vw)}
 h1,h2,p,ul{margin:0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-header{background:var(--sun);color:#1d1a12;padding-block:28px 24px}
-header .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+header{background:var(--sun);color:#1d1a12;padding-block:clamp(16px,2.5vw,28px) clamp(14px,2.2vw,24px)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:900}
-#next{font-size:17px}#next b{display:block;font-size:22px;font-weight:900;line-height:1.2}
+#next{font-size:16px}#next b{display:block;font-size:20px;font-weight:900;line-height:1.2}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .in{display:flex;overflow-x:auto;justify-content:space-between;scrollbar-width:none}
 nav a{flex:none;min-width:48px;padding:12px 8px;text-align:center;color:inherit;text-decoration:none;font-weight:700}
 nav a:hover{text-decoration:underline}
+nav a[aria-current]{box-shadow:inset 0 -4px var(--sun);font-weight:900}
 #f{display:flex;flex-wrap:wrap;gap:8px;padding-block:20px 4px}
 #f button{min-height:44px;padding:6px 14px 6px 10px;border:2px solid var(--line);border-radius:22px;background:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
 #f i{width:18px;height:18px;border-radius:5px;background:var(--c)}
+#f button{flex:none;white-space:nowrap}
+@media(min-width:1000px) and (max-width:1259px){#f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1260px) and (max-width:1499px){#f{gap:6px}#f button{font-size:14px;padding:6px 10px 6px 8px;gap:6px}#f i{width:16px;height:16px}}
+/* celular: meses e grupos viram faixas que deslizam com o dedo */
+@media(max-width:639px){
+nav .in{justify-content:flex-start;padding-inline:8px}
+nav .in,#f{overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+nav .in::after,#f::after{content:"";flex:none;width:28px}
+nav .in::-webkit-scrollbar,#f::-webkit-scrollbar{display:none}
+#f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:12px 6px}
+}
 #f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <header><div class="in"><h1>Calendário 2027</h1><p id="next"></p></div></header>
@@ -38,7 +51,10 @@ nav a:hover{text-decoration:underline}
 <div class="in" id="f" role="group" aria-label="Filtrar por grupo"></div>
 
 <style>
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:40px 36px;padding-block:24px 48px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:16px 48px}
+@media(min-width:640px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3vw,44px);padding-top:24px}}
+@media(min-width:1000px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1500px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 h2{font-size:28px;font-weight:900;line-height:1.1}
 .top button{min-height:44px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:700;text-decoration:underline;padding:0 0 0 12px}
@@ -54,7 +70,7 @@ h2{font-size:28px;font-weight:900;line-height:1.1}
 .m li>b{background:var(--b);color:var(--t);border-radius:8px;padding:5px 2px;text-align:center;font-weight:900;line-height:1.15;font-size:17px}
 .m li>b small{display:block;font-size:13px;font-weight:700}
 .m li p{font-weight:700;line-height:1.25}.m li p small{display:block;font-size:14px;font-weight:500;color:var(--mut)}
-.m li.on{background:light-dark(#fff0b8,#4a3f14)}
+.m li.on{background:var(--hit)}
 </style>
 <main class="in" id="cal"></main>
 
@@ -74,7 +90,7 @@ const E=[
 [8,7,7,'hom','Acampamento dos Embaixadores'],[8,8,8,'igr','Café do Dia dos Pais'],[8,14,14,'lar','Culto no lar: Regiane'],[8,22,22,'mis','Encerramento de missões estaduais'],[8,27,29,'igr','Congresso UNA'],
 [9,11,12,'igr','Aniversário da igreja'],[9,18,18,'igr','Conexão real'],[9,25,25,'igr','Aniversário do Recanto'],[9,25,25,'igr','Culto do pastor','À noite'],[9,26,26,'lid','Assembleia','De manhã'],[9,26,26,'mis','Abertura de missões nacionais'],
 [10,3,3,'igr','Aniversário do coral'],[10,8,8,'igr','Vigília do coral'],[10,19,19,'lar','Culto no lar','A confirmar'],[10,21,21,'hom','Encontro dos homens'],[10,28,28,'lid','Reunião de liderança'],[10,31,31,'lid','Assembleia'],
-[11,5,7,'mul','Acampamento das mensageiras'],[11,9,9,'lar','Culto no lar'],[11,20,20,'mis','Bazar missionário'],[11,28,28,'mis','Encerramento de missões nacionais'],
+[11,5,7,'mul','Acampamento das mensageiras'],[11,9,9,'lar','Culto no lar'],[11,20,20,'mis','Bazar missionário'],[11,27,27,'jov','Jovens'],[11,28,28,'mis','Encerramento de missões nacionais'],
 [12,4,4,'jov','Confraternização dos jovens'],[12,8,8,'mul','Confraternização das mulheres'],[12,11,11,'mul','Confraternização das mensageiras'],[12,19,19,'igr','Cantata de Natal'],[12,22,22,'igr','Culto de Natal']
 ].map(([m,a,b,c,n,o])=>({m,a,b,c,n:n.replace('&','&amp;'),o}));
 const $=s=>document.querySelector(s),wd=(m,d)=>W[new Date(2027,m-1,d).getDay()];
@@ -102,7 +118,22 @@ function draw(){
  $('#nav').innerHTML=M.map((x,i)=>has.has(i+1)?`<a href="#${x.slice(0,3).toLowerCase()}">${x.slice(0,3)}</a>`:'').join('');
 }
 fil();draw();
-$('#f').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;fil();draw();$(`#f [data-g="${g}"]`).focus()};
+$('#f').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;draw();
+ document.querySelectorAll('#f button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const f=$('#f');if(f.scrollWidth>f.clientWidth)f.scrollTo({left:b.offsetLeft-f.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:'smooth'})};
+// no celular, a faixa de meses acompanha a rolagem
+const one=matchMedia('(max-width:639px)');let cur='',tick=0;
+function spy(){
+ tick=0;const n=$('#nav'),S=[...document.querySelectorAll('.m')];
+ const end=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+ const a=one.matches&&S.length?(end?S[S.length-1]:S.find(x=>x.getBoundingClientRect().bottom>100)||S[0]).id:'';
+ const l=a&&n.querySelector(`[href="#${a}"]`);
+ if(a===cur&&(!l||l.hasAttribute('aria-current')))return;cur=a;
+ n.querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute('aria-current'));
+ if(l){l.setAttribute('aria-current','true');n.scrollTo({left:l.offsetLeft-n.offsetLeft-(n.clientWidth-l.offsetWidth)/2,behavior:'smooth'})}
+}
+const ask=()=>{tick=tick||requestAnimationFrame(spy)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);$('#f').addEventListener('click',ask);spy();
 $('#cal').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.copy){
